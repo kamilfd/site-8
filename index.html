@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPERINDIE.GAMES S.L. | Video Game PR & Advertising</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables - Modern Gaming/PR Theme */
+        :root {
+            --bg-deep: #0B0C10;
+            --bg-surface: #1F2833;
+            --bg-card: #2B3542;
+            --brand-primary: #66FCF1; /* Neon Cyan */
+            --brand-secondary: #45A29E;
+            --brand-accent: #C51F5D; /* Vibrant Pink */
+            --text-main: #EAEAEA;
+            --text-muted: #A3A8B0;
+            --font-display: 'Chakra Petch', sans-serif;
+            --font-body: 'Nunito Sans', sans-serif;
+            --max-width: 1200px;
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Base Resets */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--bg-deep);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(102, 252, 241, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(197, 31, 93, 0.05) 0%, transparent 50%);
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-display);
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* Layout Utilities */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 110px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: #FFFFFF;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--brand-primary);
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--brand-primary);
+        }
+
+        .section-header p {
+            margin-top: 25px;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Header / Navbar */
+        .header {
+            background-color: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .brand-logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo svg {
+            color: var(--brand-primary);
+            filter: drop-shadow(0 0 8px rgba(102, 252, 241, 0.4));
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--brand-primary);
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* 1. Main Screen (Hero) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-inner {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(102, 252, 241, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--brand-primary);
+        }
+
+        .hero p {
+            font-size: 1.35rem;
+            color: #D1D5DB;
+            margin-bottom: 45px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .btn-glow {
+            display: inline-block;
+            background: transparent;
+            color: var(--brand-primary);
+            padding: 16px 40px;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: 2px solid var(--brand-primary);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(102, 252, 241, 0.2), inset 0 0 15px rgba(102, 252, 241, 0.2);
+            transition: var(--transition);
+            animation: fadeInUp 1s ease-out 0.8s both;
+            z-index: 1;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--brand-primary);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn-glow:hover {
+            color: var(--bg-deep);
+            box-shadow: 0 0 30px rgba(102, 252, 241, 0.6);
+        }
+
+        .btn-glow:hover::before {
+            left: 0;
+        }
+
+        /* 2. About Us (Exactly 6 sentences) */
+        .about-section {
+            background-color: var(--bg-surface);
+            border-top: 1px solid rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+
+        .about-content-box {
+            background: var(--bg-card);
+            padding: 60px;
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--brand-accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-main);
+            text-align: justify;
+        }
+
+        /* 3. Services (Exactly 3 sentences each) */
+        .services-section {
+            background-color: var(--bg-deep);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background: var(--bg-surface);
+            padding: 45px 35px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--brand-primary);
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.1);
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            background: rgba(102, 252, 241, 0.1);
+            color: var(--brand-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--brand-primary);
+            color: var(--bg-deep);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* 4. Advantages */
+        .features-section {
+            background-color: var(--bg-surface);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            border-top: 3px solid var(--brand-accent);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: scale(1.02);
+        }
+
+        .feature-icon {
+            color: var(--brand-accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* 5. Process */
+        .process-section {
+            background-color: var(--bg-deep);
+        }
+
+        .process-wrapper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .process-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .process-step {
+            width: 30%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-indicator {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-surface);
+            border: 2px solid var(--brand-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            color: var(--brand-primary);
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(11, 12, 16, 1);
+        }
+
+        .process-step h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 6 & 7. Contact Section */
+        .contact-section {
+            background-color: var(--bg-surface);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 50px;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .form-block {
+            padding: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: var(--font-display);
+            color: var(--brand-primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 6px;
+            color: #FFFFFF;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            background: rgba(102, 252, 241, 0.05);
+            box-shadow: 0 0 10px rgba(102, 252, 241, 0.1);
+        }
+
+        .form-group textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--brand-primary);
+            color: var(--bg-deep);
+            border: none;
+            padding: 15px 35px;
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: #FFFFFF;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .info-block {
+            background: linear-gradient(135deg, rgba(31, 40, 51, 0.9), rgba(11, 12, 16, 0.9));
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-block h3 {
+            font-size: 2rem;
+            margin-bottom: 35px;
+            color: #FFFFFF;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .contact-item svg {
+            color: var(--brand-accent);
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .contact-text h4 {
+            font-family: var(--font-body);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .contact-text p, .contact-text a {
+            color: #FFFFFF;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .contact-text a:hover {
+            color: var(--brand-primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050608;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 35px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3.5rem; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .info-block { border-left: none; border-top: 1px solid rgba(255,255,255,0.05); }
+            .process-wrapper::before { display: none; }
+            .process-wrapper { flex-direction: column; gap: 40px; align-items: center; }
+            .process-step { width: 100%; max-width: 400px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.15rem; }
+            .section-padding { padding: 70px 0; }
+            .section-header h2 { font-size: 2.2rem; }
+            .about-content-box { padding: 40px 25px; }
+            .form-block, .info-block { padding: 40px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="brand-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                SUPERINDIE.GAMES
+            </a>
+            <nav class="nav-menu">
+                <a href="#about">Studio Profile</a>
+                <a href="#services">PR Solutions</a>
+                <a href="#advantages">The Edge</a>
+                <a href="#process">Campaign Lifecycle</a>
+                <a href="#contact">Initiate Comms</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-inner">
+            <h1>Amplifying Indie Voices <span>Globally</span></h1>
+            <p>We are a specialized public relations and advertising agency dedicated to helping independent game studios break through the noise and achieve massive player engagement.</p>
+            <a href="#contact" class="btn-glow">Launch Your Campaign</a>
+        </div>
+    </section>
+
+    <section class="section-padding about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Agency Blueprint</h2>
+                <p>Architecting success stories for the independent gaming ecosystem.</p>
+            </div>
+            <div class="about-content-box">
+                Based in the creative hub of Barcelona, SUPERINDIE.GAMES S.L. is a premier public relations and advertising agency dedicated to the independent gaming sector. Under the experienced leadership of Albertino Robello Garcia, we specialize in elevating brilliant indie titles from obscurity to international acclaim. Our team possesses a deep understanding of the unique challenges small studios face when competing in today's saturated digital marketplace. We blend data-driven marketing strategies with authentic, grassroots community building to create highly impactful promotional campaigns. By cultivating strong relationships with top gaming journalists, influencers, and platform curators, we ensure your game reaches the right audience. Our ultimate mission is to empower independent creators by providing the professional marketing infrastructure they need to succeed globally.
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Targeted Publishing Solutions</h2>
+                <p>Comprehensive advertising and PR mechanics engineered for independent studios.</p>
+            </div>
+            
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+                    </div>
+                    <h3>Targeted Media Relations</h3>
+                    <p>We leverage our extensive network of gaming journalists and critics to secure high-tier press coverage for your indie release. Our PR specialists craft compelling press releases and custom pitch decks that immediately capture editorial attention. By managing all media inquiries and review code distributions, we allow your team to focus entirely on game development.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v6"></path><path d="M12 17h.01"></path></svg>
+                    </div>
+                    <h3>Influencer Marketing</h3>
+                    <p>Our agency partners with a diverse roster of Twitch streamers and YouTube content creators who genuinely align with your game's genre. We coordinate authentic sponsored streams and preview videos that drive immediate, measurable wishlists and sales. This highly targeted approach ensures your marketing budget is spent engaging active players rather than passive viewers.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    </div>
+                    <h3>Digital Advertising Campaigns</h3>
+                    <p>We design and execute highly optimized paid user acquisition campaigns across social media and digital storefronts. Our creative team produces eye-catching trailer cuts and banner assets tailored specifically for high conversion rates. Through continuous A/B testing and performance analytics, we guarantee maximum return on your advertising investment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding features-section" id="advantages">
+        <div class="container">
+            <div class="section-header">
+                <h2>The SuperIndie Advantage</h2>
+                <p>Why leading independent developers trust us as their promotional partner.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <svg class="feature-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect><path d="M12 12h.01"></path><path d="M17 12h.01"></path><path d="M7 12h.01"></path></svg>
+                    <h3>Niche Industry Expertise</h3>
+                    <p>We do not dilute our focus; our entire agency infrastructure is exclusively built around the nuances of marketing video games.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <svg class="feature-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <h3>Global Media Reach</h3>
+                    <p>From our base in Barcelona, we execute multi-regional PR strategies that connect your game with international press and global audiences.</p>
+                </div>
+
+                <div class="feature-card">
+                    <svg class="feature-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>
+                    <h3>ROI-Focused Strategies</h3>
+                    <p>Every campaign we run is meticulously tracked and measured, ensuring every dollar spent directly contributes to wishlists and game sales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding process-section" id="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Campaign Lifecycle</h2>
+                <p>A systematic approach to building sustainable hype for your upcoming launch.</p>
+            </div>
+            
+            <div class="process-wrapper">
+                <div class="process-step">
+                    <div class="step-indicator">1</div>
+                    <h3>Game Analysis & Strategy</h3>
+                    <p>We evaluate your game's unique hooks, define the target player demographic, and draft a comprehensive go-to-market roadmap.</p>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-indicator">2</div>
+                    <h3>Asset Creation & Outreach</h3>
+                    <p>Our team builds high-impact press kits, secures influencer partnerships, and begins pitching exclusive previews to top gaming outlets.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-indicator">3</div>
+                    <h3>Launch & Momentum</h3>
+                    <p>We execute launch-day media blasts, monitor live ad campaigns, and sustain post-launch visibility to drive long-tail sales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Establish Comm Link</h2>
+                <p>Ready to put your indie game on the map? Transmit your project details to our PR specialists below.</p>
+            </div>
+            
+            <div class="contact-layout">
+                <div class="form-block">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Studio / Developer Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your alias..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Comms Channel (Email)</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address..." required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Parameters</label>
+                            <textarea id="message" name="message" placeholder="Provide details about your game, timeline, and marketing goals..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Transmission</button>
+                    </form>
+                </div>
+
+                <div class="info-block">
+                    <h3>Agency Headquarters</h3>
+                    
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <div class="contact-text">
+                            <h4>Physical Coordinates</h4>
+                            <p>AVENIDA MISTRAL 42, P. 4 PTA. 2<br>08015, BARCELONA<br>Barcelona, Spain</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                        <div class="contact-text">
+                            <h4>Digital Inquiries</h4>
+                            <a href="mailto:info@superindiegames.org">info@superindiegames.org</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <div class="contact-text">
+                            <h4>Key Principal</h4>
+                            <p>SUPERINDIE.GAMES S.L.<br>ROBELLO GARCIA, ALBERTINO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SUPERINDIE.GAMES S.L. All systems operational. Professional PR & Advertising Services.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
